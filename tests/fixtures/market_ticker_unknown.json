@@ -1,0 +1,11 @@
+{
+ "captured_at_unix": 1797491788,
+ "captured_at_utc": "2026-12-17T07:16:28Z",
+ "source": "https://api.india.delta.exchange/v2/tickers/NOPEUSD",
+ "note": "Real response from Delta India public production API; list trimmed to a subset of unmodified records.",
+ "http_status": 200,
+ "response": {
+  "success": true,
+  "result": null
+ }
+}

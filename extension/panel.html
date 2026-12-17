@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripwire</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header id="head">
+    <div class="brand"><img src="icons/icon48.png" alt="" width="22" height="22"> Tripwire</div>
+    <div id="market" aria-live="polite">
+      <span class="lbl">Market:</span>
+      <strong id="sym">none yet</strong>
+      <span id="how" class="how"></span>
+      <button id="change" type="button" class="link">change</button>
+    </div>
+    <form id="pick" hidden>
+      <label for="symIn" class="lbl">Choose a market</label>
+      <div class="row">
+        <input id="symIn" list="symList" autocomplete="off" spellcheck="false" placeholder="e.g. BTCUSD or C-BTC-90000-261226">
+        <button type="submit" class="primary">Use</button>
+      </div>
+      <datalist id="symList"></datalist>
+      <div class="row">
+        <button id="clear" type="button" class="link">Go back to the market Delta's page shows</button>
+        <button id="cancel" type="button" class="link">Cancel</button>
+      </div>
+      <p id="pickNote" class="small"></p>
+    </form>
+  </header>
+
+  <main id="main">
+    <section id="down" class="state" hidden role="alert">
+      <div class="icon" aria-hidden="true">&#9888;</div>
+      <h2>Tripwire backend not running</h2>
+      <p>Start it with:</p>
+      <code>python -m uvicorn app.main:app --port 8790</code>
+      <p class="small">Looking at <span id="downUrl"></span>. No numbers are shown until it answers. <span id="downWhy"></span></p>
+      <button id="retry" type="button" class="primary">Try again</button>
+    </section>
+    <section id="nomarket" class="state" hidden>
+      <div class="icon" aria-hidden="true">&#128269;</div>
+      <h2>Open a market on Delta</h2>
+      <p>Open a trading page on Delta Exchange India, or press <b>change</b> above to pick a market.</p>
+    </section>
+    <iframe id="app" title="Tripwire verdict" hidden></iframe>
+  </main>
+
+  <footer id="foot">
+    Tripwire checks; you still place the order on Delta or from Tripwire's testnet button.
+    This panel does not stop or click Delta's own buttons.
+    <a href="options.html" target="_blank">Settings</a>
+  </footer>
+  <script src="symbol.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

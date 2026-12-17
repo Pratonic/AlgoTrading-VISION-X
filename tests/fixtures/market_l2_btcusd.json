@@ -1,0 +1,117 @@
+{
+ "captured_at_unix": 1797491788,
+ "captured_at_utc": "2026-12-17T07:16:28Z",
+ "source": "https://api.india.delta.exchange/v2/l2orderbook/BTCUSD?depth=10",
+ "note": "Real response from Delta India public production API; list trimmed to a subset of unmodified records.",
+ "response": {
+  "success": true,
+  "result": {
+   "symbol": "BTCUSD",
+   "buy": [
+    {
+     "size": 4434,
+     "depth": "4434",
+     "price": "45114.5"
+    },
+    {
+     "size": 5424,
+     "depth": "9858",
+     "price": "45114.0"
+    },
+    {
+     "size": 6635,
+     "depth": "16493",
+     "price": "45113.5"
+    },
+    {
+     "size": 8116,
+     "depth": "24609",
+     "price": "45113.0"
+    },
+    {
+     "size": 9928,
+     "depth": "34537",
+     "price": "45112.5"
+    },
+    {
+     "size": 12170,
+     "depth": "46707",
+     "price": "45112.0"
+    },
+    {
+     "size": 14857,
+     "depth": "61564",
+     "price": "45111.5"
+    },
+    {
+     "size": 18245,
+     "depth": "79809",
+     "price": "45111.0"
+    },
+    {
+     "size": 22232,
+     "depth": "102041",
+     "price": "45110.5"
+    },
+    {
+     "size": 27196,
+     "depth": "129237",
+     "price": "45110.0"
+    }
+   ],
+   "sell": [
+    {
+     "size": 1032,
+     "depth": "1032",
+     "price": "45115.0"
+    },
+    {
+     "size": 1262,
+     "depth": "2294",
+     "price": "45115.5"
+    },
+    {
+     "size": 1544,
+     "depth": "3838",
+     "price": "45116.0"
+    },
+    {
+     "size": 1889,
+     "depth": "5727",
+     "price": "45116.5"
+    },
+    {
+     "size": 2311,
+     "depth": "8038",
+     "price": "45117.0"
+    },
+    {
+     "size": 7470,
+     "depth": "15508",
+     "price": "45117.5"
+    },
+    {
+     "size": 9617,
+     "depth": "25125",
+     "price": "45118.0"
+    },
+    {
+     "size": 11179,
+     "depth": "36304",
+     "price": "45118.5"
+    },
+    {
+     "size": 13675,
+     "depth": "49979",
+     "price": "45119.0"
+    },
+    {
+     "size": 16729,
+     "depth": "66708",
+     "price": "45119.5"
+    }
+   ],
+   "last_updated_at": 1797491790681000
+  }
+ }
+}

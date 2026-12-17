@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Tripwire for Delta Exchange India",
+  "version": "1.0.0",
+  "description": "Pre-trade check beside Delta Exchange India: GO, REDUCE, ASK YOU or STOP, with the reasons. No keys in the extension; it never clicks Delta's buttons.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "storage"],
+  "host_permissions": [
+    "https://www.delta.exchange/*",
+    "https://india.delta.exchange/*",
+    "https://demo.delta.exchange/*",
+    "https://testnet.delta.exchange/*",
+    "http://127.0.0.1:8790/*",
+    "http://localhost:8790/*"
+  ],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.delta.exchange/app/*",
+        "https://india.delta.exchange/app/*",
+        "https://demo.delta.exchange/app/*",
+        "https://testnet.delta.exchange/app/*"
+      ],
+      "js": ["symbol.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": { "default_path": "panel.html" },
+  "action": {
+    "default_title": "Open Tripwire (works on Delta Exchange India pages)",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "options_page": "options.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; frame-src http: https:"
+  }
+}

@@ -1,0 +1,111 @@
+{
+ "captured_at_unix": 1797491788,
+ "captured_at_utc": "2026-12-17T07:16:28Z",
+ "source": "https://api.india.delta.exchange/v2/history/candles?resolution=1h&symbol=MARK:BTCUSD&start=1797448588&end=1797491788",
+ "note": "Real response from Delta India public production API; list trimmed to a subset of unmodified records.",
+ "request": {
+  "start": 1797448588,
+  "end": 1797491788
+ },
+ "response": {
+  "success": true,
+  "result": [
+   {
+    "close": 45116.48527494,
+    "high": 45139.77335515,
+    "low": 45050.48160935,
+    "open": 45083.31878747,
+    "time": 1797490800,
+    "volume": null
+   },
+   {
+    "close": 45083.31878747,
+    "high": 45252.71186878,
+    "low": 44965.89559874,
+    "open": 45085.05601063,
+    "time": 1797487200,
+    "volume": null
+   },
+   {
+    "close": 45085.05601063,
+    "high": 45160.04737353,
+    "low": 44946.0496859,
+    "open": 44997.5796957,
+    "time": 1797483600,
+    "volume": null
+   },
+   {
+    "close": 44997.5796957,
+    "high": 45177.12529285,
+    "low": 44908.1566595,
+    "open": 45091.59339265,
+    "time": 1797480000,
+    "volume": null
+   },
+   {
+    "close": 45091.59339265,
+    "high": 45150.50414295,
+    "low": 44738.06040352,
+    "open": 44754.84372867,
+    "time": 1797476400,
+    "volume": null
+   },
+   {
+    "close": 44754.84372867,
+    "high": 45044.09284565,
+    "low": 44697.68693369,
+    "open": 45019.89189111,
+    "time": 1797472800,
+    "volume": null
+   },
+   {
+    "close": 45019.89189111,
+    "high": 45350.01060825,
+    "low": 44280.25793861,
+    "open": 44349.15275415,
+    "time": 1797469200,
+    "volume": null
+   },
+   {
+    "close": 44349.15275415,
+    "high": 44574.49729471,
+    "low": 43849.43167565,
+    "open": 44024.69488392,
+    "time": 1797465600,
+    "volume": null
+   },
+   {
+    "close": 44024.69488392,
+    "high": 44169.11328326,
+    "low": 43875.9774513,
+    "open": 43894.77155535,
+    "time": 1797462000,
+    "volume": null
+   },
+   {
+    "close": 43894.77155535,
+    "high": 44274.47161223,
+    "low": 43737.35087938,
+    "open": 43959.00207776,
+    "time": 1797458400,
+    "volume": null
+   },
+   {
+    "close": 43959.00207776,
+    "high": 44156.20327094,
+    "low": 43717.73097605,
+    "open": 43812.15602818,
+    "time": 1797454800,
+    "volume": null
+   },
+   {
+    "close": 43812.15602818,
+    "high": 44048.34585887,
+    "low": 43692.92616173,
+    "open": 43771.40023043,
+    "time": 1797451200,
+    "volume": null
+   }
+  ]
+ }
+}

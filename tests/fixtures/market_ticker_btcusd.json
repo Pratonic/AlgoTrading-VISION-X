@@ -1,0 +1,66 @@
+{
+ "captured_at_unix": 1797491788,
+ "captured_at_utc": "2026-12-17T07:16:28Z",
+ "source": "https://api.india.delta.exchange/v2/tickers/BTCUSD",
+ "note": "Real response from Delta India public production API; list trimmed to a subset of unmodified records.",
+ "response": {
+  "success": true,
+  "result": {
+   "close": 45116.0,
+   "time": "2026-12-16T07:13:16.231941Z",
+   "price_band": {
+    "lower_limit": "42860.70735365",
+    "upper_limit": "47372.36075929"
+   },
+   "mark_low_24h": "42495.98894365",
+   "tags": [
+    "layer_1"
+   ],
+   "volume": 34759.87800002773,
+   "product_id": 27,
+   "top_tag": "crypto",
+   "oi_reduce_only_mode": false,
+   "turnover_symbol": "USD",
+   "leverage": 200,
+   "oi_change_usd_6h": "6341567.0700",
+   "product_trading_status": "operational",
+   "mark_high_24h": "45350.01060825",
+   "underlying_asset_symbol": "BTC",
+   "oi_value_usd": "42501585.0045",
+   "spot_price": "45139.9",
+   "mark_change_24h": "2.7049",
+   "symbol": "BTCUSD",
+   "funding_rate": "0.006465189859015931",
+   "high": 45357.5,
+   "oi_value": "941.5650",
+   "sort_priority": 1,
+   "low": 42491.0,
+   "mark_basis": "-0.00056681",
+   "contract_type": "perpetual_futures",
+   "greeks": null,
+   "size": 34759878,
+   "contract_value": "0.001000000000000000",
+   "open": 44020.0,
+   "tick_size": "0.500000000000000000",
+   "ltp_change_24h": "2.4898",
+   "oi_contracts": "941565",
+   "oi": "941.5650",
+   "mark_price": "45114.31429634",
+   "timestamp": 1797491785831429,
+   "description": "Bitcoin Perpetual",
+   "oi_value_symbol": "BTC",
+   "turnover": 1520254753.532997,
+   "turnover_usd": 1520254753.532997,
+   "quotes": {
+    "ask_iv": null,
+    "bid_iv": null,
+    "mark_iv": "-0.62065591",
+    "ask_size": "2729",
+    "best_ask": "45115",
+    "best_bid": "45114.5",
+    "bid_size": "1759",
+    "impact_mid_price": null
+   }
+  }
+ }
+}

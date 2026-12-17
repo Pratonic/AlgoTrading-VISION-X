@@ -1,0 +1,250 @@
+{
+ "captured_at_unix": 1797491746,
+ "source": "wss://public-socket.india.delta.exchange",
+ "messages": {
+  "heartbeat:": {
+   "ts_origin": 1797491731075660,
+   "ts_publish": 1797491731075660,
+   "type": "heartbeat"
+  },
+  "subscriptions:": {
+   "channels": [
+    {
+     "name": "ticker",
+     "symbols": [
+      "BTCUSD",
+      "C-BTC-46800-191226",
+      "XAUTUSD"
+     ]
+    },
+    {
+     "name": "mark_price",
+     "symbols": [
+      "MARK:BTCUSD",
+      "MARK:C-BTC-46800-191226"
+     ]
+    },
+    {
+     "name": "ob_l1",
+     "symbols": [
+      "BTCUSD"
+     ]
+    },
+    {
+     "name": "funding_rate",
+     "symbols": [
+      "BTCUSD"
+     ]
+    }
+   ],
+   "type": "subscriptions"
+  },
+  "ob_l1:BTCUSD": {
+   "ap": "45095.5",
+   "as": "2731",
+   "bp": "45095.0",
+   "bs": "490",
+   "lts": 1797491731083911,
+   "sy": "BTCUSD",
+   "ts": 1797491731084406,
+   "type": "ob_l1"
+  },
+  "mark_price:MARK:BTCUSD": {
+   "p": "45094.2729098",
+   "sy": "MARK:BTCUSD",
+   "ts": 1797491731825677,
+   "type": "mark_price"
+  },
+  "mark_price:MARK:C-BTC-46800-191226": {
+   "p": "156.30305115",
+   "sy": "MARK:C-BTC-46800-191226",
+   "ts": 1797491731812873,
+   "type": "mark_price"
+  },
+  "ticker:BTCUSD": {
+   "d": [
+    {
+     "g": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "i": 27,
+     "m": "45094.17296903",
+     "m24hc": "2.6626",
+     "ohlc": [
+      44020.0,
+      45357.5,
+      42491.0,
+      45095.0
+     ],
+     "oi": [
+      "941787",
+      "6123844.2500"
+     ],
+     "pb": [
+      "42840.84335911",
+      "47350.40581797"
+     ],
+     "q": [
+      "45095.5",
+      "2731",
+      "45095",
+      "490",
+      null
+     ],
+     "qiv": [
+      null,
+      null,
+      "-0.65704347"
+     ],
+     "s": "BTCUSD",
+     "to": [
+      1520254753.532997,
+      1520254753.532997
+     ]
+    }
+   ],
+   "sp": "45120.9",
+   "sy": "BTCUSD",
+   "ts": 1797491731797319,
+   "type": "ticker"
+  },
+  "ticker:XAUTUSD": {
+   "d": [
+    {
+     "g": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "i": 131253,
+     "m": "3670.44883739",
+     "m24hc": "-0.0068",
+     "ohlc": [
+      3669.82,
+      3677.33,
+      3604.0,
+      3670.39
+     ],
+     "oi": [
+      "11876623",
+      "2525880.6300"
+     ],
+     "pb": [
+      "3303.37189845",
+      "4037.45454255"
+     ],
+     "q": [
+      "3670.39",
+      "5069",
+      "3670.36",
+      "3049",
+      null
+     ],
+     "qiv": [
+      null,
+      null,
+      "0.81601351"
+     ],
+     "s": "XAUTUSD",
+     "to": [
+      860844997.1821934,
+      860844997.1821934
+     ]
+    }
+   ],
+   "sp": "3667.68",
+   "sy": "XAUTUSD",
+   "ts": 1797491731797319,
+   "type": "ticker"
+  },
+  "ticker:C-BTC-46800-191226": {
+   "d": [
+    {
+     "g": [
+      "0.17244967",
+      "0.00014902",
+      "0.45907130",
+      "-99.57603596",
+      "8.94050427"
+     ],
+     "i": 171735,
+     "m": "156.06116173",
+     "m24hc": "-38.4915",
+     "ohlc": [
+      233.0,
+      333.7,
+      77.0,
+      163.0
+     ],
+     "oi": [
+      "8901",
+      "54386.2300"
+     ],
+     "pb": [
+      "0.10000000",
+      "717.41092038"
+     ],
+     "q": [
+      "159",
+      "7976",
+      "154",
+      "12123",
+      null
+     ],
+     "qiv": [
+      "0.49309865",
+      "0.48751444",
+      "0.48957401"
+     ],
+     "s": "C-BTC-46800-191226",
+     "to": [
+      1400191.3569,
+      1400191.3569
+     ]
+    }
+   ],
+   "sp": "45120.9",
+   "sy": "C-BTC-46800-191226",
+   "ts": 1797491731797319,
+   "type": "ticker"
+  },
+  "bad_subscribe": {
+   "p": "45103.92711681",
+   "sy": "MARK:BTCUSD",
+   "ts": 1797491746008652,
+   "type": "mark_price"
+  },
+  "subscriptions_with_unknown_symbol": {
+   "channels": [
+    {
+     "name": "funding_rate",
+     "symbols": [
+      "BTCUSD"
+     ]
+    },
+    {
+     "name": "ticker",
+     "symbols": [
+      "NOPEUSD"
+     ]
+    }
+   ],
+   "type": "subscriptions"
+  },
+  "funding_rate:BTCUSD": {
+   "fi": 28800,
+   "fr": 0.006465189859015931,
+   "nfr": 1797494400000000,
+   "sy": "BTCUSD",
+   "ts": 1797491771824471,
+   "type": "funding_rate"
+  }
+ },
+ "note": "Raw messages from the public production WebSocket, first message of each type/symbol."
+}

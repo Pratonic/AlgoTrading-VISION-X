@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripwire - checks every order before you place it</title>
+<link rel="stylesheet" href="/static/styles.css?v=v5a">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>TRIPWIRE</b><span>checks every order before it is sent</span></div>
+  <span class="pill" id="modePill" title="Prices: Delta Exchange India live market. Orders: your Delta practice account (practice money)."><span class="dot"></span><span id="modePillText">Connecting…</span></span>
+  <button class="btn-ghost" id="helpBtn" type="button">? How it works</button>
+</header>
+
+<div class="banner hidden" id="banner" role="alert">
+  <span aria-hidden="true">⚠</span>
+  <span id="bannerText"></span>
+  <button class="btn-ghost" id="retryBtn" type="button">Retry now</button>
+</div>
+
+<nav class="strip" id="strip" aria-label="Live prices">
+  <span class="strip-src src">Live prices loading…</span>
+</nav>
+
+<main class="main">
+  <!-- left: markets -->
+  <section class="col markets" aria-label="Markets">
+    <div class="markets-head">
+      <label class="sr-only" for="search">Search markets</label>
+      <input class="search" id="search" type="search" placeholder="Search: BTC, gold, NVDA…" autocomplete="off">
+      <div class="kinds" id="kinds" role="group" aria-label="Market type"></div>
+    </div>
+    <div class="mlist" id="mlist"><p class="empty">Loading the markets Delta Exchange India lists…</p></div>
+  </section>
+
+  <!-- middle: market + verdict + chart -->
+  <section class="col centre" aria-label="Market" id="centreCol">
+    <div class="mhead" id="mhead">
+      <div>
+        <div class="title" id="mTitle">Pick a market</div>
+        <div class="sub" id="mSub">Choose any market on the left.</div>
+      </div>
+      <div class="kv">
+        <span class="k">Fair price now</span>
+        <span class="bigpx num" id="mPx">…</span>
+        <span class="src" id="mAge">waiting for a live price</span>
+      </div>
+      <div class="kv"><span class="k">You can buy at</span><span class="v num" id="mAsk">…</span></div>
+      <div class="kv"><span class="k">You can sell at</span><span class="v num" id="mBid">…</span></div>
+      <div class="kv"><span class="k">Practice account price</span><span class="v num" id="mTest">…</span><span class="src" id="mGap"></span></div>
+    </div>
+    <div id="verdictSlotWide"></div>
+    <div class="chart-wrap" id="chartWrap">
+      <div class="chart-tools" role="group" aria-label="Candle length">
+        <button type="button" data-res="1m" aria-pressed="false">1 min</button>
+        <button type="button" data-res="5m" aria-pressed="true">5 min</button>
+        <button type="button" data-res="1h" aria-pressed="false">1 hour</button>
+      </div>
+      <canvas id="chart" aria-label="Live price chart" role="img"></canvas>
+      <div class="chart-msg" id="chartMsg">Loading live candles…</div>
+      <span class="chart-src src" id="chartSrc">Candles: Delta live market</span>
+    </div>
+  </section>
+
+  <!-- right: order ticket -->
+  <section class="col ticketcol" aria-label="Order ticket" id="ticketCol">
+    <div class="ticket" id="ticket">
+      <div class="embed-only detect" id="detect">
+        <div><b>Market:</b> <span id="detSym">none yet</span> <span class="src" id="detHow"></span></div>
+        <div class="src num" id="detPx">waiting for a live price</div>
+        <form class="row" id="detForm">
+          <label class="sr-only" for="detInput">Change market</label>
+          <input id="detInput" list="symList" placeholder="Change market, e.g. ETHUSD" autocomplete="off">
+          <button class="btn-ghost" type="submit">Change</button>
+        </form>
+        <datalist id="symList"></datalist>
+      </div>
+
+      <h2>Your order <small id="tSym">no market picked</small></h2>
+
+      <div class="side" role="group" aria-label="Buy or sell">
+        <button type="button" class="buy" data-side="buy" aria-pressed="true">Buy<small>price goes up</small></button>
+        <button type="button" class="sell" data-side="sell" aria-pressed="false">Sell<small>price goes down</small></button>
+      </div>
+
+      <div class="otabs" id="otabs" role="tablist" aria-label="Order type">
+        <button type="button" role="tab" data-ot="market" aria-selected="true">Market</button>
+        <button type="button" role="tab" data-ot="limit" aria-selected="false">Limit</button>
+        <button type="button" role="tab" data-ot="stop_limit" aria-selected="false" title="Stop-loss limit">SL</button>
+        <button type="button" role="tab" data-ot="stop_market" aria-selected="false" title="Stop-loss market">SL-M</button>
+      </div>
+      <div class="helper" id="otHelp">Fills now at the best price available.</div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="amount">Amount you put in (₹)</label>
+          <input class="inp num" id="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1000">
+        </div>
+        <div class="field">
+          <label for="size">Qty (contracts)</label>
+          <div class="stepper">
+            <button type="button" id="sizeDown" aria-label="One contract less">−</button>
+            <input id="size" type="number" inputmode="numeric" min="1" step="1" value="1">
+            <button type="button" id="sizeUp" aria-label="One contract more">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="helper num" id="sizeHelp">Pick a market to see what one contract is worth.</div>
+
+      <div class="grid2" id="priceRow">
+        <div class="field hidden" id="priceField">
+          <label for="limitPrice">Price</label>
+          <input class="inp num" id="limitPrice" type="number" inputmode="decimal" step="any">
+        </div>
+        <div class="field hidden" id="triggerField">
+          <label for="triggerPrice">Trigger price</label>
+          <input class="inp num" id="triggerPrice" type="number" inputmode="decimal" step="any">
+        </div>
+      </div>
+
+      <div class="field" id="levField">
+        <label id="levLabel">Leverage <b class="num" id="levVal">1×</b></label>
+        <div class="lev" id="lev" role="group" aria-labelledby="levLabel"></div>
+        <div class="helper" id="levHelp"></div>
+      </div>
+
+      <details class="box" id="bracketBox">
+        <summary>Stop-loss &amp; Target <span class="opt">optional</span> <span class="sumval num" id="bracketSum"></span></summary>
+        <div class="boxbody">
+          <div class="field">
+            <label for="slIn">Stop-loss <span class="unit" role="group" aria-label="Stop-loss unit"><button type="button" data-unit="sl:px" aria-pressed="true">price</button><button type="button" data-unit="sl:pct" aria-pressed="false">%</button></span></label>
+            <input class="inp num" id="slIn" type="number" inputmode="decimal" step="any" placeholder="price that closes the trade at a loss">
+            <div class="helper num" id="slHelp">Closes the trade if the price goes against you. Caps your loss.</div>
+            <button type="button" class="chip hidden" id="useSuggested"></button>
+          </div>
+          <div class="field">
+            <label for="tpIn">Target <span class="unit" role="group" aria-label="Target unit"><button type="button" data-unit="tp:px" aria-pressed="true">price</button><button type="button" data-unit="tp:pct" aria-pressed="false">%</button></span></label>
+            <input class="inp num" id="tpIn" type="number" inputmode="decimal" step="any" placeholder="price that takes your profit">
+            <div class="helper num" id="tpHelp">Closes the trade at a profit when the price reaches it.</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="box" id="advBox">
+        <summary>Advanced <span class="sumval" id="advSum">GTC</span></summary>
+        <div class="boxbody">
+          <div class="field">
+            <span class="flabel" id="tifLabel">Validity</span>
+            <div class="seg" role="group" aria-labelledby="tifLabel">
+              <button type="button" data-tif="gtc" aria-pressed="true">GTC<small>until you cancel</small></button>
+              <button type="button" data-tif="ioc" aria-pressed="false">IOC<small>fill now or cancel</small></button>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="postOnly"> <span><b>Post-only</b> — only rest on the book (lower maker fee). Limit + GTC only.</span></label>
+          <label class="check"><input type="checkbox" id="reduceOnly"> <span><b>Reduce-only</b> — can only shrink a position you already hold.</span></label>
+        </div>
+      </details>
+
+      <div class="foot" id="liveFoot">
+        <div><span>Margin</span><b class="num" id="fMargin">—</b></div>
+        <div><span>Fees</span><b class="num" id="fFees">—</b></div>
+        <div><span>Auto-close at</span><b class="num" id="fLiq">—</b></div>
+        <div><span>Loss at stop</span><b class="num" id="fLoss">—</b></div>
+        <div><span>Reward : risk</span><b class="num" id="fRR">—</b></div>
+      </div>
+
+      <button class="btn-secondary" id="checkBtn" type="button" disabled>Check now</button>
+      <div class="src" id="liveNote">Tripwire re-checks as you type. Nothing is sent until you press a place button.</div>
+
+      <div id="verdictSlotNarrow"></div>
+
+      <details class="box whatif" id="whatifBox">
+        <summary>What if the price drops? <span class="sim-tag">Simulation — never sent</span></summary>
+        <div class="boxbody">
+          <label for="whatif"><span id="whatifVal">Off</span></label>
+          <input id="whatif" type="range" min="0" max="30" step="1" value="0" aria-describedby="whatifText" aria-label="Simulated price drop in percent, never sent">
+          <p id="whatifText">Slide to see what Tripwire would say if the price fell. Same checks; nothing is placed.</p>
+        </div>
+      </details>
+
+      <details class="box limits" id="limitsBox">
+        <summary id="limitsSummary">Your limits: loading…</summary>
+        <form id="limitsForm" novalidate>
+          <div id="limitsMain"></div>
+          <details class="more" id="limitsMoreBox"><summary>More</summary><div id="limitsMore"></div></details>
+          <div class="lactions"><button class="btn-secondary" type="submit">Save my limits</button></div>
+          <p class="lmsg" id="limitsMsg" role="status"></p>
+        </form>
+      </details>
+
+    </div>
+  </section>
+</main>
+<div class="verdict hidden" id="verdict" role="region" aria-label="Verdict"></div>
+<p class="limitnote embed-only">Tripwire can't block Delta's own Buy and Sell buttons. Check here first; orders placed from here go to your Delta practice account only.</p>
+
+<div class="scrollcue">▼ Your open trades, what Tripwire saved you, and your history are below</div>
+
+<div class="below">
+  <section class="panel" aria-labelledby="posH">
+    <div class="panel-head">
+      <h2 id="posH">Your open trades</h2>
+      <div><span class="muted">Balance</span> <b class="num" id="balance">…</b> <span class="src">Practice account</span></div>
+    </div>
+    <div id="positions"><p class="empty">Reading your practice account…</p></div>
+  </section>
+  <section class="panel" aria-labelledby="impH">
+    <div class="panel-head"><h2 id="impH">What Tripwire saved or cost you</h2><span class="src">measured from later live prices</span></div>
+    <div id="impact"><p class="empty">Loading…</p></div>
+  </section>
+  <section class="panel" aria-labelledby="histH">
+    <div class="panel-head"><h2 id="histH">History</h2><span class="muted">Click any row to replay why it got its verdict.</span></div>
+    <div id="history"><p class="empty">Loading…</p></div>
+  </section>
+</div>
+
+<div class="guide-back hidden" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideH">
+  <div class="guide">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="step" id="guideStep">Step 1 of 3</div>
+    <h2 id="guideH"></h2>
+    <p id="guideP"></p>
+    <div class="row">
+      <button class="btn-ghost" type="button" id="guideSkip">Skip</button>
+      <button class="btn-primary" type="button" id="guideNext">Next</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js?v=v5a"></script>
+</body>
+</html>
